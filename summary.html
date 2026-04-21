@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .order-btn {
+            background-color: #ff0090;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Order Summary</h2>
+        <div id="summary"></div>
+        <button class="order-btn" onclick="window.location.href='index.html'" style="margin-top: 20px; padding: 10px; width: 100%;">Place New Order</button>
+    </div>
+
+    <script>
+    
+        function getCookie(name) {
+            const allCookies = document.cookie;
+            
+            if (allCookies === "") {
+                return null;
+            }
+            
+            const cookies = allCookies.split("; ");
+            
+            for (let i = 0; i < cookies.length; i++) {
+                const cookieParts = cookies[i].split("=");
+                const key = cookieParts[0];
+                
+                if (key === name) {
+                    return cookieParts.slice(1).join("=");
+                }
+            }
+            
+            return null;
+        }
+
+        const orderData = localStorage.getItem("orderData");
+
+        let summaryHTML = "";
+
+        if (orderData) {
+            const data = JSON.parse(orderData);
+            
+            
+            const customerName = data.name || getCookie("customerName");
+
+            if (customerName) {
+                summaryHTML += "<p><strong>Customer Name:</strong> " + customerName + "</p>";
+            }
+
+            // Get product name
+            let productName = "";
+            let price = 0;
+            if (data.product === "A") {
+                productName = "Lemongrass Soap";
+                price = 10;
+            } else if (data.product === "B") {
+                productName = "Guava Leaves Soap";
+                price = 20;
+            }
+
+            const total = price * parseInt(data.quantity);
+
+            summaryHTML += "<p><strong>Product:</strong> " + productName + " (PHP " + price + ")</p>";
+            summaryHTML += "<p><strong>Quantity:</strong> " + data.quantity + "</p>";
+            summaryHTML += "<p><strong>Pickup Method:</strong> " + data.pickup + "</p>";
+            if (data.address) {
+                summaryHTML += "<p><strong>Address:</strong> " + data.address + "</p>";
+            }
+            summaryHTML += "<p><strong>Total:</strong> PHP " + total + "</p>";
+            summaryHTML += "<p><strong>Status:</strong> Order Successful</p>";
+            summaryHTML += "<p>Thank you for your order!🧼🫧 We will contact you soon for further details.</p>";
+        } else {
+            summaryHTML = "<p>No order data found. <a href='index.html'>Go to Order Form</a></p>";
+        }
+
+        document.getElementById("summary").innerHTML = summaryHTML;
+    </script>
+</body>
+</html>

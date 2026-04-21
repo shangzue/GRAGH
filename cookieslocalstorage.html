@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reusable Cookies vs localStorage</title>
+</head>
+<body>
+
+    <h2>Cookies and localStorage -- Reusable Functions Demo</h2>
+
+    <input type="text" id="username" placeholder="Enter your name">
+
+    <h3>🍪 Cookies</h3>
+    <button onclick="handleSetCookie()">Set Cookie</button>
+    <button onclick="handleGetCookie()">Get Cookie</button>
+    <button onclick="handleDeleteCookie()">Delete Cookie</button>
+    <p id="cookieOutput"></p>
+
+    <h3>💾 localStorage</h3>
+    <button onclick="handleSetLocal()">Set localStorage</button>
+    <button onclick="handleGetLocal()">Get localStorage</button>
+    <button onclick="handleDeleteLocal()">Delete localStorage</button>
+    <button onclick="handleClearLocal()">Clear All localStorage</button>
+    <p id="localOutput"></p>
+
+    <script>
+
+        // =====================
+        //   COOKIES FUNCTIONS
+        // =====================
+
+        // CREATE
+        function setCookie(key, value, maxAgeSeconds, path) {
+            // 
+            let cookieStr = key + "=" + value + ";";
+            if(maxAgeSeconds>-1) {
+                cookieStr += " max-age=" + maxAgeSeconds + ";";
+            }
+            cookieStr += " path=/" + path;
+
+            document.cookie = cookieStr;
+            alert(document.cookie);
+        }
+
+        // GET (manual parsing)
+        function getCookie(key) {
+            let keyEq = key + "=";
+            let cookies = document.cookie.split(";");
+
+            for (let i = 0; i < cookies.length; i++) {
+                let c = cookies[i];
+
+                // remove leading space
+                if (c.charAt(0) == " ") {
+                    c = c.substring(1);
+                }
+
+                // match key
+                if (c.indexOf(keyEq) == 0) {
+                    // return the substring/part of the string
+                    // after the equal sign, e.g. Juan in username=Juan
+                    return c.substring(keyEq.length);
+                }
+            }
+
+            return null;
+        }
+
+        // DELETE
+        function deleteCookie(key) {
+            document.cookie = key + "=; max-age=0; path=/";
+        }
+
+        // COOKIE HANDLER FUNCTIONS
+        function handleSetCookie() {
+            let name = document.getElementById("username").value;
+            setCookie("username", name, 60, "");
+            alert("Cookie saved!");
+        }
+
+        function handleGetCookie() {
+            let value = getCookie("username");
+
+            if (value !== null) {
+                document.getElementById("cookieOutput").innerText = value;
+            } else {
+                document.getElementById("cookieOutput").innerText = "No cookie found";
+            }
+        }
+
+        function handleDeleteCookie() {
+            deleteCookie("username");
+            document.getElementById("cookieOutput").innerText = "Cookie deleted";
+        }
+
+
+        // ======================
+        //   LOCAL STORAGE FXNS
+        // ======================
+
+        function setLocal(key, value) {
+            localStorage.setItem(key, value);
+        }
+
+        function getLocal(key) {
+            return localStorage.getItem(key);
+        }
+
+        function deleteLocal(key) {
+            localStorage.removeItem(key);
+        }
+
+        function clearLocal() {
+            localStorage.clear();
+        }
+
+        // LOCAL STORAGE HANDLERS
+        function handleSetLocal() {
+            let name = document.getElementById("username").value;
+            setLocal("username", name);
+            alert("Saved to localStorage!");
+        }
+
+        function handleGetLocal() {
+            let value = getLocal("username");
+
+            if (value !== null) {
+                document.getElementById("localOutput").innerText = value;
+            } else {
+                document.getElementById("localOutput").innerText = "No data found";
+            }
+        }
+
+        function handleDeleteLocal() {
+            deleteLocal("username");
+            document.getElementById("localOutput").innerText = "Item deleted";
+        }
+
+        function handleClearLocal() {
+            clearLocal();
+            document.getElementById("localOutput").innerText = "All localStorage cleared";
+        }
+    </script>
+
+</body>
+</html>
